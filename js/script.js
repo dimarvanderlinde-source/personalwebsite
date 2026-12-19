@@ -1,81 +1,71 @@
-// Mobile menu toggle
-const railToggle = document.getElementById('railToggle');
-const railNav = document.getElementById('railNav');
+// ---- Mobile menu ----
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
 
-if (railToggle && railNav) {
-    railToggle.addEventListener('click', () => {
-        const isOpen = railNav.classList.toggle('is-open');
-        railToggle.setAttribute('aria-expanded', String(isOpen));
+if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Close menu after tapping a link (mobile)
-    railNav.querySelectorAll('a').forEach(link => {
+    navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-            railNav.classList.remove('is-open');
-            railToggle.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
         });
     });
 }
 
-// Highlight the active section in the index rail while scrolling
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.rail__link');
-
-const observer = new IntersectionObserver((entries) => {
+// ---- Highlight the current section in the nav ----
+const links = document.querySelectorAll('.nav__link');
+const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-                link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-            });
-        }
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        links.forEach(link => {
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+        });
     });
-}, { rootMargin: '-40% 0px -50% 0px' });
+}, { rootMargin: '-40% 0px -55% 0px' });
 
-sections.forEach(section => observer.observe(section));
+document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
 
-// Lightbox — click any .photo image to view it enlarged, at full source quality
+// ---- Lightbox: click any .photo to see the full, uncropped image ----
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
 
-function openLightbox(sourceImg) {
-    // Reset any inherited sizing so the enlarged view always scales cleanly,
-    // regardless of the crop/aspect-ratio rules applied to the thumbnail.
-    lightboxImg.style.objectFit = 'contain';
-    lightboxImg.style.objectPosition = 'center';
-    lightboxImg.style.width = 'auto';
-    lightboxImg.style.height = 'auto';
-
-    // Use the thumbnail's full, uncropped source file — never a resized copy —
-    // so the enlarged photo is exactly as sharp as the original upload.
-    lightboxImg.src = sourceImg.currentSrc || sourceImg.src;
-    lightboxImg.alt = sourceImg.alt || '';
-
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden'; // prevent background scroll
+function openLightbox(img) {
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || '';
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
 }
 
 function closeLightbox() {
-    lightbox.hidden = true;
+    lightbox.classList.remove('is-open');
     lightboxImg.removeAttribute('src');
     document.body.style.overflow = '';
 }
 
-if (lightbox) {
+if (lightbox && lightboxImg && lightboxClose) {
     document.querySelectorAll('.photo').forEach(img => {
+        img.setAttribute('tabindex', '0');
         img.addEventListener('click', () => openLightbox(img));
+        img.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLightbox(img);
+            }
+        });
     });
 
     lightboxClose.addEventListener('click', closeLightbox);
-
-    // Click the dark backdrop (not the image itself) to close
-    lightbox.addEventListener('click', (e) => {
+    lightbox.addEventListener('click', e => {
         if (e.target === lightbox) closeLightbox();
     });
-
-    // Close on Escape
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
     });
 }

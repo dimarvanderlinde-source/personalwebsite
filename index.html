@@ -3,285 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dimar van der Linde — Portfolio</title>
-    <meta name="description" content="Personal portfolio — professional experience, academic record, and athletic career.">
+    <title>Dimar van der Linde — Decathlete &amp; Engineer</title>
+    <meta name="description" content="Dimar van der Linde: national champion decathlete and computer engineering student at the University of Pretoria. Open to brand partnerships.">
 
-    <!-- Fonts: Source Serif 4 (display), Inter (body), IBM Plex Mono (labels/dates) -->
+    <!-- Fonts: Archivo (display), Inter (body), JetBrains Mono (numbers and labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ============ SIDEBAR / INDEX RAIL ============ -->
-<!-- This is the fixed navigation on desktop, top bar on mobile -->
-<header class="rail" id="rail">
-    <div class="rail__top">
-        <a href="#top" class="rail__mark" aria-label="Back to top">DH</a>
-        <button class="rail__toggle" id="railToggle" aria-label="Open menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
-    <nav class="rail__nav" id="railNav">
-        <a href="#about" class="rail__link"><span class="rail__num"></span>About</a>
-        <a href="#experience" class="rail__link"><span class="rail__num"></span>Professional</a>
-        <a href="#academic" class="rail__link"><span class="rail__num"></span>Academic</a>
-        <a href="#sports" class="rail__link"><span class="rail__num"></span>Athletic</a>
-        <a href="#hobbies" class="rail__link"><span class="rail__num"></span>Hobbies</a>
-        <a href="#contact" class="rail__link"><span class="rail__num"></span>Get in Touch</a>
+<!-- ============ TOP NAV ============ -->
+<header class="nav" id="nav">
+    <a href="#top" class="nav__mark" aria-label="Back to top">DvdL</a>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav__links" id="navLinks">
+        <a href="#story" class="nav__link">Story</a>
+        <a href="#results" class="nav__link">Results</a>
+        <a href="#partner" class="nav__link">Partner</a>
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#contact" class="nav__cta">Partner with me</a>
     </nav>
-    <div class="rail__bottom">
-<!--        <a href="files/Dimar%20van%20der%20Linde%20TuksSport%20CV%202027.pdf" class="rail__resume" target="_blank" rel="noopener">Download Sport CV ↓</a>-->
-    </div>
 </header>
 
-<main class="sheet">
+<main id="top">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-        <div class="hero__seal" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="seal">
-                <circle cx="60" cy="60" r="56" class="seal__ring-outer"/>
-                <circle cx="60" cy="60" r="46" class="seal__ring-inner"/>
-                <text x="60" y="55" class="seal__text" text-anchor="middle">est.</text>
-                <text x="60" y="72" class="seal__year" text-anchor="middle">2026</text>
-            </svg>
+    <section class="hero">
+        <div class="hero__text">
+            <p class="eyebrow">Decathlete · Computer Engineer · Pretoria</p>
+            <h1 class="hero__name">Dimar van der&nbsp;Linde</h1>
+            <p class="hero__pitch">
+                Two-time national champion in the decathlon, final-year engineering
+                student, and the builder of the training app my sprint group runs on.
+                I'm looking for brands that value the same things I do: discipline,
+                range, and doing the work properly.
+            </p>
+            <div class="hero__actions">
+                <a href="mailto:dimarvanderlinde@gmail.com?subject=Partnership%20enquiry" class="btn btn--primary">Start a partnership</a>
+                <a href="files/Dimar%20van%20der%20Linde%20TuksSport%20CV%202027.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Download sport CV ↓</a>
+            </div>
         </div>
 
-        <p class="hero__eyebrow">Portfolio</p>
-        <h1 class="hero__name">Dimar van der Linde</h1>
-        <p class="hero__tagline">
-            Aspiring Computer Engineer and Decathlete
-        </p>
+        <figure class="hero__media">
+            <img src="images/PoleVaultPhoto.jpg" alt="Dimar clearing the bar in the pole vault" class="photo hero__img">
+            <figcaption class="hero__caption">Pole vault · Event 8 of 10</figcaption>
+        </figure>
+    </section>
 
-        <div class="hero__photo">
-            <!-- Square crop (.photo, no --sm) with object-position tuned to bring the face into frame -->
-            <img src="images/ProfessionalPhoto.jpeg" alt="Dimar van der Linde" class="photo" style="object-position: center 50%;"/>
+    <!-- ============ CREDENTIALS STRIP ============ -->
+    <section class="creds" aria-label="Key results">
+        <div class="cred">
+            <span class="cred__value">2×</span>
+            <span class="cred__label">National champion<br>U20 2023 · U23 2024</span>
         </div>
-
-        <div class="hero__stats">
-            <div class="stat">
-                <span class="stat__value">4</span>
-                <span class="stat__label">Years of study</span>
-            </div>
-            <div class="stat">
-                <span class="stat__value">2</span>
-                <span class="stat__label">National Champion</span>
-            </div>
-            <div class="stat">
-                <span class="stat__value">∞</span>
-                <span class="stat__label">Lessons learnt</span>
-            </div>
+        <div class="cred">
+            <span class="cred__value">ASA</span>
+            <span class="cred__label">U20 national team<br>Zambia 2023</span>
+        </div>
+        <div class="cred">
+            <span class="cred__value">3</span>
+            <span class="cred__label">USSA championship medal years<br>2023 · 2025 · 2026</span>
+        </div>
+        <div class="cred">
+            <span class="cred__value">10</span>
+            <span class="cred__label">Events mastered<br>over two days</span>
         </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="record" id="about">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">About</h2>
+    <!-- ============ THE TEN EVENTS (signature) ============ -->
+    <!-- To show a personal best, type it inside the empty <span class="event__pb"></span>,
+         e.g. <span class="event__pb">11.02</span>. Empty ones stay hidden. -->
+    <section class="events" aria-label="The ten decathlon events">
+        <div class="events__day">
+            <p class="events__label">Day one</p>
+            <ol class="events__list">
+                <li class="event"><span class="event__name">100 m</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">Long jump</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">Shot put</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">High jump</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">400 m</span><span class="event__pb"></span></li>
+            </ol>
         </div>
-        <div class="record__body">
+        <div class="events__day">
+            <p class="events__label">Day two</p>
+            <ol class="events__list" start="6">
+                <li class="event"><span class="event__name">110 m hurdles</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">Discus</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">Pole vault</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">Javelin</span><span class="event__pb"></span></li>
+                <li class="event"><span class="event__name">1500 m</span><span class="event__pb"></span></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+        <div class="story__photo">
+            <img src="images/ProfessionalPhoto.jpeg" alt="Portrait of Dimar van der Linde" class="photo story__img">
+        </div>
+        <div class="story__text">
+            <p class="eyebrow">My story</p>
+            <h2 class="section__title">An athlete who thinks like an engineer</h2>
             <p>
-                I have a bunch of skills that include
-                being able to learn fast, have a
-                steady and focused mindset during
-                study and training, as well as
-                having the ability to adapt to a new
-                environment. In my few years of life
-                I have learnt not to dwell on mistakes,
-                but rather to learn from them. Making them
-                is a part of life, but to bounce back is an
-                even more integral part of life.
+                The decathlon rewards people who can learn fast, stay steady under pressure
+                and adapt from one event to the next. Engineering asks for the same things.
+                I train with Tuks Athletics while studying Computer Engineering at the
+                University of Pretoria, and each side makes me better at the other.
+            </p>
+            <p>
+                I've learnt not to dwell on mistakes but to learn from them. Making them is
+                part of competing; bouncing back is what wins over ten events.
             </p>
         </div>
     </section>
 
-    <!-- ============ PROFESSIONAL EXPERIENCE ============ -->
-    <section class="record" id="experience">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">Professional Experience</h2>
-        </div>
+    <!-- ============ RESULTS ============ -->
+    <section class="section" id="results">
+        <p class="eyebrow">Results</p>
+        <h2 class="section__title">Competition record</h2>
 
-        <div class="record__body">
-            <article class="entry">
-                <div class="entry__when">
-                    <span class="entry__dates">Jan 2026</span>
+        <ol class="timeline">
+            <li class="timeline__item">
+                <span class="timeline__year">2026</span>
+                <div>
+                    <h3 class="timeline__title">USSA Championships medallist</h3>
+                    <p class="timeline__meta">University Sport South Africa</p>
                 </div>
-                <div class="entry__what">
-                    <h3 class="entry__role">Vacation Work</h3>
-                    <p class="entry__org">NeroSpec OSCON · Randburg, South Africa</p>
-                    <p class="entry__desc">
-                        During my two-week stay at Nerospec, I worked within the Remote Operations Centre (ROC), learning from experienced professionals in mining automation and technology. I developed a strong understanding of the critical role that complete, valid, and high-quality data acquisition plays in maintaining Level 9 fail-to-safe collision-avoidance systems, ensuring the highest safety standards in mining operations. I also joined two mine site visits as part of the logistics solutions team, gaining valuable first-hand insight into the scale, complexity, and daily realities of modern mining environments. This intensive experience deepened my appreciation for industrial data systems, remote operations, and the practical integration of technology to enhance mine safety and efficiency.
-                    </p>
+            </li>
+            <li class="timeline__item">
+                <span class="timeline__year">2025</span>
+                <div>
+                    <h3 class="timeline__title">USSA Championships medallist</h3>
+                    <p class="timeline__meta">University Sport South Africa</p>
                 </div>
-            </article>
+            </li>
+            <li class="timeline__item timeline__item--major">
+                <span class="timeline__year">2024</span>
+                <div>
+                    <h3 class="timeline__title">National U23 Decathlon Champion</h3>
+                    <p class="timeline__meta">Athletics South Africa</p>
+                </div>
+            </li>
+            <li class="timeline__item timeline__item--major">
+                <span class="timeline__year">2023</span>
+                <div>
+                    <h3 class="timeline__title">National U20 Decathlon Champion</h3>
+                    <p class="timeline__meta">Athletics South Africa · also selected for the ASA U20 national team (Zambia) and USSA medallist</p>
+                </div>
+            </li>
+        </ol>
 
-            <!--            <article class="entry">-->
-            <!--                <div class="entry__when">-->
-            <!--                    <span class="entry__dates">2023 — 2025</span>-->
-            <!--                </div>-->
-            <!--                <div class="entry__what">-->
-            <!--                    <h3 class="entry__role">Previous Job Title</h3>-->
-            <!--                    <p class="entry__org">Company Name · City, Country</p>-->
-            <!--                    <p class="entry__desc">-->
-            <!--                        Description of this role and its key achievement or responsibility.-->
-            <!--                    </p>-->
-            <!--                </div>-->
-            <!--            </article>-->
-        </div>
-    </section>
-
-    <!-- ============ ACADEMIC RECORD ============ -->
-    <section class="record" id="academic">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">Academic Record</h2>
-        </div>
-
-        <div class="record__body">
-            <article class="entry">
-                <div class="entry__when">
-                    <span class="entry__dates">2023 — 2027</span>
-                </div>
-                <div class="entry__what">
-                    <h3 class="entry__role">B.Eng. Computer Engineering</h3>
-                    <p class="entry__org">University of Pretoria · Pretoria, South Africa</p>
-                    <p class="entry__desc">
-                        Currently, in my Fourth Year of Study.
-                    </p>
-                    <p> - Activities and societies: Dregeana Day-House (2023) </p>
-                    <p> - Tuks Athletics (2023- ) </p>
-                    <p> - EMK310 Robot Race Day Finalist (2025) </p>
-                </div>
-            </article>
-
-            <article class="entry">
-                <div class="entry__when">
-                    <span class="entry__dates">2018 — 2022</span>
-                </div>
-                <div class="entry__what">
-                    <h3 class="entry__role">High School Diploma</h3>
-                    <p class="entry__org">Garsfontein High School · Pretoria, South Africa</p>
-                    <p class="entry__desc">
-                        - Activities and societies: Athletics, Swimming (1st team), Cricket (2nd team), Rugby (3rd team), and Cycling
-                    </p>
-                    <p> - Matric Average: 79%</p>
-                    <p> - Distinctions: English (FAL), Life Orientation, History, and Information Technology</p>
-                </div>
-            </article>
+        <div class="gallery">
+            <img src="images/PodiumPhoto.jpg" alt="On the podium with medal winners" class="photo gallery__img">
+            <img src="images/HeadshotPhoto.png" alt="Dimar with a championship medal" class="photo gallery__img" style="object-position: center 25%;">
         </div>
     </section>
 
-    <!-- ============ ATHLETIC CAREER ============ -->
-    <section class="record" id="sports">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">Athletic Career</h2>
-        </div>
+    <!-- ============ PARTNER ============ -->
+    <section class="section partner" id="partner">
+        <p class="eyebrow">Work with me</p>
+        <h2 class="section__title">Ways we can partner</h2>
+        <p class="section__intro">
+            Every partnership is shaped around what your brand needs. These are the
+            starting points I'm most excited about.
+        </p>
 
-        <div class="record__body">
-            <article class="entry">
-                <div class="entry__when">
-                    <span class="entry__dates">2022 — 2026</span>
-                </div>
-                <div class="entry__what">
-                    <h3 class="entry__role">Sport — Decathlon</h3>
-                    <p class="entry__org">Tuks Athletics Club · Gauteng North</p>
-                    <p class="entry__desc">
-                        Top results and honours include:</p>
-                    <p> - National U20 Champion 2023</p>
-                    <p> - Inclusion into ASA U20 National Team for Zambia 2023</p>
-                    <p> - National U23 Champion 2024</p>
-                    <p> - Multiple times medalist at USSA Championships (2023, 2025, 2026) </p>
-                </div>
+        <div class="cards">
+            <article class="card">
+                <h3 class="card__title">Kit &amp; equipment</h3>
+                <p>Ten events means a lot of gear: spikes, poles, throws equipment, recovery and apparel. Your product used and shown in real competition and training.</p>
+                <p class="card__fit">Good fit for sportswear, equipment and recovery brands</p>
             </article>
-
-            <!-- Gallery photos — no wrapper divs, no HTML width/height attributes -->
-            <div class="gallery">
-                <!-- Portrait headshot in a 4:3 landscape slot will always crop tight.
-                     object-position pulls the crop down toward the face instead of the hairline.
-                     If it still looks too zoomed, swap in a wider/landscape crop of this photo instead. -->
-                <img src="images/HeadshotPhoto.png" alt="Headshot" class="photo photo--sm"/>
-                <img src="images/PodiumPhoto.jpg" alt="Podium finish" class="photo photo--sm" style="object-position: center 50%;"/>
-                <img src="images/PoleVaultPhoto.jpg" alt="Pole vault clearance" class="photo photo--sm" style="object-position: center 50%;"/>
-            </div>
+            <article class="card">
+                <h3 class="card__title">Content &amp; ambassadorship</h3>
+                <p>Behind-the-scenes training, competition days and the student-athlete balance, told honestly on my channels and yours.</p>
+                <p class="card__fit">Good fit for nutrition, lifestyle and student-focused brands</p>
+            </article>
+            <article class="card">
+                <h3 class="card__title">Appearances &amp; talks</h3>
+                <p>School visits, clinics, club days and events, with a story about discipline, setbacks and balancing sport with engineering.</p>
+                <p class="card__fit">Good fit for community, education and corporate events</p>
+            </article>
+            <article class="card">
+                <h3 class="card__title">Tech &amp; performance</h3>
+                <p>I build software for athletes. I can test, give engineering-grade feedback on, and help showcase wearables, timing or performance tech.</p>
+                <p class="card__fit">Good fit for sports-tech, wearables and data companies</p>
+            </article>
         </div>
     </section>
 
-    <!-- ============ CREATIVE CAREER ============ -->
-    <section class="record" id="hobbies">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">Hobbies</h2>
+    <!-- ============ AUDIENCE (fill in, then remove the comment markers to show it) ============
+    <section class="section" id="audience">
+        <p class="eyebrow">Audience</p>
+        <h2 class="section__title">Reach</h2>
+        <div class="creds creds--light">
+            <div class="cred"><span class="cred__value">0</span><span class="cred__label">Instagram followers</span></div>
+            <div class="cred"><span class="cred__value">0</span><span class="cred__label">TikTok followers</span></div>
+            <div class="cred"><span class="cred__value">0%</span><span class="cred__label">Average engagement</span></div>
         </div>
+    </section>
+    ============ END AUDIENCE ============ -->
 
-        <div class="record__body">
-            <article class="entry">
-                <div class="entry__when">
-                    <span class="entry__dates"> July 2026</span>
-                </div>
-                <div class="entry__what">
-                    <h3 class="entry__role">Coding</h3>
-                    <p class="entry__org">Sport Times Tracking Website</p>
-                    <p class="entry__desc">
-                        This past vacation, I used my coding expertise learnt at university to solve a problem. My sprinting training group needed a way to track training times across a group of at least 15 people. I decided to use my skills to create a website for that purpose. The website included a JavaScript backend and HTML/CSS frontend. The website is also usable on mobile with great mobile responsiveness in mind.
-                        The project has various relevant features including: A decathlon and heptathlon points calulator, a tempo calculator, messages feature to communicate with the coach, a training calendar (locally interchangeable between English and Afrikaans), a training volume metric tracker, and lastly a competitions tab to track performance at various meets.
-                    </p>
-                </div>
-            </article>
+    <!-- ============ WORK / PROOF ============ -->
+    <section class="section work" id="work">
+        <p class="eyebrow">Off the track</p>
+        <h2 class="section__title">I build things that get used</h2>
 
-            <!-- Gallery photos — no wrapper divs, no HTML width/height attributes -->
-            <div class="gallery">
-                <img src="images/Screenshot%201.png" alt="Login/Sign Up page" class="photo photo--sm" />
-                <img src="images/Screenshot%202.png" alt="Profile Page" class="photo photo--sm"/>
-                <img src="images/Screenshot%203.png" alt="Timeline Page" class="photo photo--sm"/>
+        <article class="project">
+            <div class="project__text">
+                <h3 class="project__title">Sprint Timer</h3>
+                <p class="project__meta">Training app · Built July 2026 · JavaScript, HTML, CSS</p>
+                <p>
+                    My sprint group needed one place to track times for 15+ athletes, so I
+                    built it. Sprint Timer works on any phone and includes decathlon and
+                    heptathlon points calculators, a tempo calculator, coach messaging, a
+                    training calendar in English and Afrikaans, training-volume tracking and
+                    competition results.
+                </p>
+                <p class="project__note">Try it: sign up with the code <code>5M4TVCM</code> to create a test profile.</p>
+                <a href="https://sprinttimer.vercel.app/login" class="btn btn--ghost" target="_blank" rel="noopener">Open Sprint Timer ↗</a>
             </div>
-
-            <div class="record__body">
-                To test using a profile, sign up with the following code: 5M4TVCM, to create a test profile.
-                <li><a href="https://sprinttimer.vercel.app/login" target="_blank" rel="noopener">Sprint Timer ↗</a></li>
+            <div class="project__shots">
+                <img src="images/Screenshot%201.png" alt="Sprint Timer sign-in screen" class="photo shot">
+                <img src="images/Screenshot%202.png" alt="Sprint Timer profile screen" class="photo shot">
+                <img src="images/Screenshot%203.png" alt="Sprint Timer progress charts" class="photo shot">
             </div>
+        </article>
 
+        <div class="background">
+            <div class="background__item">
+                <p class="background__year">2023 — 2027</p>
+                <h3 class="background__title">B.Eng. Computer Engineering</h3>
+                <p class="background__meta">University of Pretoria · final year · EMK310 Robot Race Day finalist (2025)</p>
+            </div>
+            <div class="background__item">
+                <p class="background__year">Jan 2026</p>
+                <h3 class="background__title">Vacation work, Remote Operations Centre</h3>
+                <p class="background__meta">Nerospec OSCON · Randburg · mining collision-avoidance data systems and site visits</p>
+            </div>
+            <div class="background__item">
+                <p class="background__year">2018 — 2022</p>
+                <h3 class="background__title">Garsfontein High School</h3>
+                <p class="background__meta">Athletics, swimming (1st team), cricket, rugby and cycling · 79% matric average</p>
+            </div>
         </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="record record--contact" id="contact">
-        <div class="record__head">
-            <span class="record__eyebrow"></span>
-            <h2 class="record__title">Get in Touch</h2>
-        </div>
-        <div class="record__body">
-            <ul class="contact-list">
-                <li><a href="mailto:dimarvanderlinde@gmail.com">dimarvanderlinde@gmail.com</a></li>
-                <li><a href="tel:+27785095231">+27 78 509 5231</a></li>
-                <li><a href="https://www.linkedin.com/in/dimar-van-der-linde-7571463a0/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-                <li><a href="https://github.com/dimarvanderlinde-source" target="_blank" rel="noopener">GitHub ↗</a></li>
-            </ul>
-        </div>
+    <section class="contact" id="contact">
+        <p class="eyebrow eyebrow--light">Let's talk</p>
+        <h2 class="contact__title">Have a brand that fits?</h2>
+        <p class="contact__intro">Send me a note about your brand and what you have in mind. I usually reply within two days.</p>
+        <a href="mailto:dimarvanderlinde@gmail.com?subject=Partnership%20enquiry" class="btn btn--light">dimarvanderlinde@gmail.com</a>
+
+        <ul class="contact__links">
+            <li><a href="tel:+27785095231">+27 78 509 5231</a></li>
+            <li><a href="https://www.linkedin.com/in/dimar-van-der-linde-7571463a0/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/dimarvanderlinde-source" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <!-- Add your socials, e.g.:
+            <li><a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram ↗</a></li>
+            -->
+        </ul>
     </section>
-
-    <footer class="foot">
-        <a href="#top" class="rail__link"><span class="rail__num"></span>Back To Top ↗</a>
-
-        <p>&copy; 2026 Dimar van der Linde. Built and maintained independently.</p>
-    </footer>
 
 </main>
 
-<script src="js/script.js"></script>
+<footer class="foot">
+    <p>&copy; 2026 Dimar van der Linde</p>
+    <a href="#top">Back to top ↑</a>
+</footer>
 
 <!-- ============ LIGHTBOX ============ -->
-<!-- Populated by js/script.js when a .photo image is clicked. Visibility is
-     controlled by the "is-open" class (see style.css), not the hidden attribute. -->
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
     <button class="lightbox__close" id="lightboxClose" aria-label="Close enlarged photo">&times;</button>
-    <img src="" alt="" class="lightbox__img" id="lightboxImg">
+    <img alt="" class="lightbox__img" id="lightboxImg">
 </div>
 
+<script src="js/script.js"></script>
 </body>
 </html>
